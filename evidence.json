@@ -1,0 +1,63 @@
+{
+  "title": "V4 development study: broad regions and shared response adapter",
+  "as_of": "2026-12-08",
+  "status": "Development evidence; not a full-benchmark ranking",
+  "population": {
+    "previously_inspected_objects": 3,
+    "held_out_object_folds": 3,
+    "seeds": 3,
+    "arms": 4,
+    "fits": 36
+  },
+  "aggregation": "Equal-object mean across three held-out development objects; per-object results average three initialization seeds.",
+  "units": "millimetres",
+  "lower_is_better": true,
+  "metric_definitions": {
+    "shape": "One-way visible-to-predicted Manhattan Chamfer distance",
+    "tracking": "Euclidean error with fixed initial correspondence"
+  },
+  "rows": [
+    {
+      "arm": "geometry_action",
+      "label": "Geometry + actions",
+      "shape": 27.79,
+      "tracking": 40.04
+    },
+    {
+      "arm": "geometry_regions",
+      "label": "Geometry + actions + generator-derived boxes",
+      "shape": 22.81,
+      "tracking": 32.5
+    },
+    {
+      "arm": "native_regions",
+      "label": "Detailed generator features inside object regions",
+      "shape": 22.94,
+      "tracking": 33.94
+    },
+    {
+      "arm": "native_fullframe",
+      "label": "Full-frame generator features",
+      "shape": 33.99,
+      "tracking": 40.37
+    }
+  ],
+  "provenance": {
+    "project_relative_source": "research/native-response-v4/summary.md",
+    "sha256": "c05315bd53544b3caee5a52100ba3b2eb1a51798805478ea82b1cbb0da37ccec",
+    "explanation": "Values transcribed from the existing equal-object summary; no new model fitting or scoring performed for this page."
+  },
+  "limits": [
+    "Repeatedly inspected development objects, not a fresh test population.",
+    "Not directly comparable with published averages over different scenarios or fitting regimes.",
+    "The detailed-feature reader did not improve over the box-information control.",
+    "No full-study competitiveness, detailed-feature advantage or total-cost advantage is established."
+  ],
+  "current_architecture": {
+    "backbone": "Frozen WAN VACE 1.3B",
+    "reader": "Native temporal relations reader",
+    "trainable_parameters": 150393,
+    "status": "Implemented and timed; full benchmark in preparation"
+  },
+  "illustrations": "All interactive drawings are conceptual and contain no experimental trajectory or prediction data."
+}
